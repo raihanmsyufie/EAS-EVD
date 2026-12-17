@@ -455,3 +455,4 @@ pre.kode code { display: block; min-width: max-content; }
 .lb-bawah { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; color: #fff; font: 15px "Figtree"; text-align: center; }
 .lb-cap { flex: 1 1 260px; } .lb-n { opacity: .7; margin-left: 6px; }
 @media (max-width: 640px) { .slide-t { flex-basis: 78%; } }
+.slide-k.satu .slide-strip { justify-content: center; } .slide-k.satu .slide-t { flex-basis: min(520px, 100%); }

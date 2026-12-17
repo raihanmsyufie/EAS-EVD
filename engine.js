@@ -358,6 +358,7 @@
     const gi = SLIDE.push(b.item) - 1;
     let h = `<div class="kartu slide-k" data-sg="${gi}"><div class="jdl">${b.judul || "Slide dosen yang dibahas di halaman ini"}</div><div class="slide-strip">`;
     b.item.forEach((s, i) => { h += `<button class="slide-t" data-si="${i}"><img src="${s.src}" alt="${esc(s.mod + " slide " + s.no)}" loading="lazy"><span><b>${esc(s.mod)} · slide ${s.no}</b>${s.jdl ? "<br>" + esc(s.jdl) : ""}</span></button>`; });
+    if (b.item.length === 1) return h.replace('class="kartu slide-k"', 'class="kartu slide-k satu"') + `</div><div class="slide-nav"><span>Klik slide untuk memperbesar</span></div></div>`;
     return h + `</div><div class="slide-nav"><button class="tbl alt kecil" data-sgeser="-1">Geser kiri</button><span>${b.item.length} slide · klik untuk perbesar</span><button class="tbl alt kecil" data-sgeser="1">Geser kanan</button></div></div>`;
   }
   let LB = null;
