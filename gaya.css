@@ -440,3 +440,18 @@ pre.kode code { display: block; min-width: max-content; }
 .ps.on { background: color-mix(in oklab, var(--w) 16%, var(--sf)); border-color: var(--w); box-shadow: 0 0 0 2px color-mix(in oklab, var(--w) 40%, transparent); }
 @media (max-width: 640px) { .pasang-g { grid-template-columns: 1fr; } .mock { grid-template-columns: 1fr !important; grid-template-rows: auto !important; } .mock-a { grid-area: auto !important; } .seg button { padding: 7px 10px; font-size: 13px; } pre.kode { font-size: 12.5px; } }
 .sebar .ax { font: 13px "Golos Text"; fill: var(--mu); } .sebar .lbl-g { font: 600 13px "Figtree"; }
+/* strip slide dosen */
+.slide-strip { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 10px; }
+.slide-t { flex: 0 0 260px; min-width: 0; scroll-snap-align: start; border: 1px solid var(--sf2); border-radius: 8px; background: #fff; padding: 0; cursor: zoom-in; overflow: hidden; text-align: center; box-shadow: var(--bayang); }
+.slide-t img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #f4f4f4; }
+.slide-t span { display: block; padding: 7px 8px 9px; font: 13.5px/1.35 "Figtree"; color: var(--mu); }
+.slide-t span b { color: var(--ink); font-family: "Golos Text"; }
+.slide-t:hover, .slide-t:focus-visible { outline: 2px solid var(--ac); outline-offset: 1px; }
+.slide-nav { display: flex; justify-content: center; align-items: center; gap: 12px; font-size: 14px; color: var(--mu); flex-wrap: wrap; }
+.lb { position: fixed; inset: 0; z-index: 50; background: rgba(20, 22, 18, .82); display: grid; place-items: center; padding: 16px; }
+.lb[hidden] { display: none; }
+.lb-isi { width: min(1200px, 100%); max-height: 100%; display: flex; flex-direction: column; gap: 10px; }
+.lb-isi img { width: 100%; max-height: calc(100vh - 140px); object-fit: contain; background: #fff; border-radius: 8px; }
+.lb-bawah { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; color: #fff; font: 15px "Figtree"; text-align: center; }
+.lb-cap { flex: 1 1 260px; } .lb-n { opacity: .7; margin-left: 6px; }
+@media (max-width: 640px) { .slide-t { flex-basis: 78%; } }

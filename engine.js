@@ -352,6 +352,49 @@
     });
   }
 
+  // strip gambar slide dosen + lightbox
+  const SLIDE = [];
+  function blokSlide(b) {
+    const gi = SLIDE.push(b.item) - 1;
+    let h = `<div class="kartu slide-k" data-sg="${gi}"><div class="jdl">${b.judul || "Slide dosen yang dibahas di halaman ini"}</div><div class="slide-strip">`;
+    b.item.forEach((s, i) => { h += `<button class="slide-t" data-si="${i}"><img src="${s.src}" alt="${esc(s.mod + " slide " + s.no)}" loading="lazy"><span><b>${esc(s.mod)} · slide ${s.no}</b>${s.jdl ? "<br>" + esc(s.jdl) : ""}</span></button>`; });
+    return h + `</div><div class="slide-nav"><button class="tbl alt kecil" data-sgeser="-1">Geser kiri</button><span>${b.item.length} slide · klik untuk perbesar</span><button class="tbl alt kecil" data-sgeser="1">Geser kanan</button></div></div>`;
+  }
+  let LB = null;
+  function bukaLB(items, i) {
+    if (!LB) {
+      LB = document.createElement("div");
+      LB.className = "lb"; LB.hidden = true;
+      LB.innerHTML = `<div class="lb-isi" role="dialog" aria-modal="true" aria-label="Slide dosen"><img alt=""><div class="lb-bawah"><button class="tbl alt" data-lb="-1">Sebelumnya</button><span class="lb-cap"></span><button class="tbl alt" data-lb="1">Berikutnya</button><button class="tbl" data-lb="x">Tutup</button></div></div>`;
+      document.body.appendChild(LB);
+      LB.addEventListener("click", (e) => {
+        const t = e.target.closest("[data-lb]");
+        if (e.target === LB || (t && t.dataset.lb === "x")) return tutupLB();
+        if (t) geserLB(+t.dataset.lb);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (LB.hidden) return;
+        if (e.key === "Escape") tutupLB();
+        if (e.key === "ArrowRight") geserLB(1);
+        if (e.key === "ArrowLeft") geserLB(-1);
+      });
+    }
+    LB.items = items; LB.i = i; tampilLB(); LB.hidden = false; document.body.style.overflow = "hidden";
+    LB.querySelector('[data-lb="x"]').focus();
+  }
+  function tampilLB() { const s = LB.items[LB.i]; LB.querySelector("img").src = s.src; LB.querySelector("img").alt = s.mod + " slide " + s.no; LB.querySelector(".lb-cap").innerHTML = `<b>${esc(s.mod)} · slide ${s.no}</b> ${esc(s.jdl || "")} <span class="lb-n">${LB.i + 1}/${LB.items.length}</span>`; }
+  function geserLB(d) { LB.i = (LB.i + d + LB.items.length) % LB.items.length; tampilLB(); }
+  function tutupLB() { LB.hidden = true; document.body.style.overflow = ""; }
+  function pasangSlide(box) {
+    const items = SLIDE[+box.dataset.sg], strip = box.querySelector(".slide-strip");
+    box.addEventListener("click", (e) => {
+      const t = e.target.closest("[data-si]");
+      if (t) return bukaLB(items, +t.dataset.si);
+      const g = e.target.closest("[data-sgeser]");
+      if (g) strip.scrollBy({ left: +g.dataset.sgeser * strip.clientWidth * 0.8, behavior: "smooth" });
+    });
+  }
+
   const RENDER = {
     teks: (b) => b.html,
     kartu: (b) => `<div class="kartu ${b.kelas || ""}">${b.judul ? `<div class="jdl">${b.judul}</div>` : ""}${b.html}</div>`,
@@ -376,6 +419,7 @@
     sebar: blokSebar,
     pg: blokPg,
     pasang: blokPasang,
+    slide: blokSlide,
     buka: (b) => `<div class="buka">${b.item.map((x, i) => `${i ? '<div class="panah-v" aria-hidden="true"></div>' : ""}<details ${b.terbuka ? "open" : ""}><summary><span class="bk-no">${i + 1}</span><span>${x.judul}</span></summary><div class="bk-isi">${x.html}</div></details>`).join("")}</div>`,
   };
   function bungkus(b) {
@@ -764,6 +808,7 @@
     isi.querySelectorAll(".sebar").forEach(pasangSebar);
     isi.querySelectorAll(".pg-k").forEach(pasangPg);
     isi.querySelectorAll(".pasang").forEach(pasangPasang);
+    isi.querySelectorAll(".slide-k").forEach(pasangSlide);
     requestAnimationFrame(() => setTimeout(() => isi.querySelectorAll(".mark").forEach((m) => m.classList.add("on")), 120));
     const ketik = () => window.MathJax && MathJax.typesetPromise ? MathJax.typesetPromise([isi]).catch(() => {}) : setTimeout(ketik, 200);
     ketik();

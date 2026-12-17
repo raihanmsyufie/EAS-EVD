@@ -37,6 +37,7 @@ def halaman_peta():
         ], judul="Ringkasan ujian dan kesiapan laptop", kiri=[2, 3]),
         kartu("Cara pakai web ini", ul([
             "Menu kiri berisi langkah bernomor. Tombol <b>Tandai selesai lalu lanjut</b> menyimpan progres di browser ini.",
+            "Setiap halaman materi dibuka dengan <b>strip slide dosen</b> yang dibahas, lengkap dengan nomor slidenya. Klik gambar untuk memperbesar, panah kiri dan kanan untuk pindah slide. Bentuk slide ini yang dicari di PPT saat ujian.",
             "Kotak kode punya tombol <b>Salin kode</b>. Baris bertanda angka oranye bisa diklik untuk melihat penjelasan barisnya.",
             "Gambar dengan titik bernomor adalah tangkapan layar asli dari laptop Regi. Klik titiknya untuk melihat apa yang diklik.",
             "Tiruan layar GDS dan Tableau bisa diklik per bagian. Peta Jawa Timur bisa diganti variabel dan klasifikasinya.",
